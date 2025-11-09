@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STRUCTURA – AI Input</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-gray-900 via-blue-900 to-black flex flex-col items-center justify-center min-h-screen text-white">
+  
+  <div class="bg-white/10 backdrop-blur-lg p-8 rounded-3xl shadow-2xl w-full max-w-md text-center border border-white/20">
+    <h1 class="text-3xl font-bold mb-4 text-blue-400">Enter Your Land Details</h1>
+    <p class="text-gray-300 mb-6">Our AI will design your perfect layout based on your land dimensions.</p>
+
+    <form id="inputForm" onsubmit="return showLoading(event)">
+      <input type="number" id="length" placeholder="Length (in meters)" class="border border-gray-700 p-3 w-full rounded-lg mb-3 bg-gray-800 text-white" required>
+      <input type="number" id="width" placeholder="Width (in meters)" class="border border-gray-700 p-3 w-full rounded-lg mb-3 bg-gray-800 text-white" required>
+
+      <button type="submit" class="bg-blue-600 hover:bg-blue-700 px-8 py-3 rounded-full font-semibold shadow-lg transition-all">
+        Generate Design
+      </button>
+    </form>
+
+    <div id="loading" class="hidden mt-6">
+      <div class="flex flex-col items-center">
+        <div class="w-10 h-10 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mb-3"></div>
+        <p class="text-gray-300 text-sm">AI is generating your smart layout...</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="text-gray-400 text-sm mt-8">STRUCTURA • Powered by AI</p>
+
+  <script>
+    function showLoading(event) {
+      event.preventDefault();
+      document.getElementById("inputForm").classList.add("hidden");
+      document.getElementById("loading").classList.remove("hidden");
+
+      // Simulate AI processing delay
+      setTimeout(() => {
+        window.location.href = "result.html"; // move to next page later
+      }, 3000);
+    }
+  </script>
+
+</body>
+</html>
+

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Structura - AI Design Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .hidden { display: none; }
+    .fade-in { animation: fadeIn 0.8s ease forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-900 text-white flex flex-col items-center justify-center min-h-screen transition-all duration-700">
+
+  <!-- 🌍 PAGE 1: HOME -->
+  <section id="page1" class="fade-in text-center">
+    <h1 class="text-5xl font-bold mb-6">STRUCTURA</h1>
+    <p class="text-gray-400 max-w-xl mb-10 text-lg">
+      Structura is an AI-powered design platform that creates intelligent building plans and 3D visualizations.
+    </p>
+    <button onclick="nextPage(2)"
+      class="bg-blue-600 hover:bg-blue-700 transition px-8 py-3 rounded-full text-lg font-semibold shadow-lg">
+      Start Project
+    </button>
+  </section>
+
+  <!-- 🧱 PAGE 2: INPUT -->
+  <section id="page2" class="hidden fade-in w-full max-w-lg text-center">
+    <h2 class="text-4xl font-bold mb-4">Project Details</h2>
+    <p class="text-gray-400 mb-6">Enter basic project details below:</p>
+    <form class="space-y-4">
+      <input type="text" placeholder="Building Name" class="w-full px-4 py-2 rounded bg-gray-800 border border-gray-700 text-white">
+      <input type="number" placeholder="Number of Rooms" class="w-full px-4 py-2 rounded bg-gray-800 border border-gray-700 text-white">
+      <input type="number" placeholder="Total Area (sqft)" class="w-full px-4 py-2 rounded bg-gray-800 border border-gray-700 text-white">
+    </form>
+
+    <div class="mt-8 flex justify-center gap-4">
+      <button onclick="nextPage(1)" class="bg-gray-700 hover:bg-gray-600 px-6 py-2 rounded-full">Back</button>
+      <button onclick="nextPage(3)" class="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-full">Generate Plan</button>
+    </div>
+  </section>
+
+  <!-- 🏠 PAGE 3: RESULT -->
+  <section id="page3" class="hidden fade-in text-center">
+    <h2 class="text-4xl font-bold mb-6">Your AI-Generated Plan</h2>
+    <p class="text-gray-400 mb-6">Here’s your 3D interior layout with rooms, walls, and windows:</p>
+    <img src="floorplan.jpg" alt="3D Floor Plan" class="rounded-2xl shadow-2xl max-w-4xl mx-auto mb-6">
+    <div class="flex justify-center gap-4">
+      <button onclick="nextPage(2)" class="bg-gray-700 hover:bg-gray-600 px-6 py-2 rounded-full">Back</button>
+      <button onclick="nextPage(1)" class="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-full">Home</button>
+    </div>
+  </section>
+
+  <script>
+    function nextPage(page) {
+      document.querySelectorAll('section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`page${page}`).classList.remove('hidden');
+      document.getElementById(`page${page}`).classList.add('fade-in');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

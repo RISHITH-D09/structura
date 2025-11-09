@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STRUCTURA – AI Generated Design</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes glow {
+      0% { box-shadow: 0 0 10px #3b82f6; }
+      50% { box-shadow: 0 0 25px #3b82f6; }
+      100% { box-shadow: 0 0 10px #3b82f6; }
+    }
+    .glow {
+      animation: glow 2s infinite;
+    }
+    .fade-in {
+      opacity: 0;
+      animation: fadeIn 2s forwards;
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-black via-blue-900 to-gray-900 text-white min-h-screen flex flex-col items-center justify-center text-center p-6">
+
+  <!-- AI Loading Screen -->
+  <div id="loadingScreen" class="flex flex-col items-center justify-center h-screen">
+    <div class="w-16 h-16 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mb-4"></div>
+    <p class="text-gray-300 text-lg">AI is finalizing your layout...</p>
+  </div>
+
+  <!-- Main Result Page (hidden initially) -->
+  <div id="resultPage" class="hidden fade-in">
+    <div class="relative bg-white/10 backdrop-blur-lg p-8 rounded-3xl shadow-2xl w-full max-w-3xl border border-white/20 glow">
+      
+      <!-- AI Active Indicator -->
+      <div class="absolute top-4 right-6 flex items-center gap-2 text-sm text-green-400">
+        <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+        AI Active
+      </div>
+
+      <h1 class="text-4xl font-bold text-blue-400 mb-3">Your AI-Generated Design is Ready!</h1>
+      <p class="text-gray-300 mb-6">Structura’s AI analyzed your land dimensions and generated an optimized plan for space, light, and aesthetics.</p>
+
+      <!-- 3D Model Viewer -->
+<div class="bg-gray-900 rounded-2xl overflow-hidden shadow-lg mb-8 border border-white/20">
+  <h3 class="text-xl font-semibold text-blue-400 mt-4 mb-2">AI-Generated 3D Model</h3>
+ <img 
+  src="floorplan.jpg" 
+  alt="3D Floor Plan" 
+  class="rounded-lg w-full h-auto object-cover opacity-95">
+
+  <p class="text-gray-400 text-sm mt-2 mb-4">
+    Interactive 3D view — rotate, zoom, and explore the exterior design.
+  </p>
+</div>
+
+<!-- Floor Plan Sketch -->
+<div class="bg-gray-900 rounded-2xl overflow-hidden shadow-lg mb-6 border border-white/20">
+  <h3 class="text-xl font-semibold text-blue-400 mt-4 mb-2">AI-Generated Floor Plan</h3>
+  <img 
+    src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=900&q=80" 
+    alt="AI Generated Floor Plan" 
+    class="rounded-lg w-full h-80 object-cover opacity-90">
+  <p class="text-gray-400 text-sm mt-2 mb-4">
+    Concept layout showing room partitions, window and door placements.
+  </p>
+</div>
+
+      <!-- AI Insights -->
+      <div class="text-left mb-6">
+        <h3 class="text-lg font-semibold text-blue-400 mb-2">AI Insights</h3>
+        <ul class="text-gray-300 text-sm space-y-2">
+          <li>• Rooms arranged to maximize cross-ventilation.</li>
+          <li>• North-facing entrance for better light exposure.</li>
+          <li>• Suggested open terrace for upper floor.</li>
+          <li>• Living area optimized for 25% more space efficiency.</li>
+        </ul>
+      </div>
+
+      <!-- Buttons -->
+      <div class="flex flex-wrap gap-4 justify-center">
+        <button onclick="alert('Downloading AI plan...')" 
+                class="bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-full font-semibold transition-all shadow-lg">
+          📄 Download Plan (PDF)
+        </button>
+
+        <button onclick="openPreview()" 
+                class="bg-green-600 hover:bg-green-700 px-6 py-3 rounded-full font-semibold transition-all shadow-lg">
+          🏗️ View 3D Preview
+        </button>
+
+        <button onclick="window.location.href='input.html'" 
+                class="bg-gray-700 hover:bg-gray-800 px-6 py-3 rounded-full font-semibold transition-all shadow-lg">
+          ✏️ Back to Edit
+        </button>
+      </div>
+    </div>
+
+    <p class="text-gray-500 text-sm mt-10">STRUCTURA • AI Design Assistant</p>
+  </div>
+
+  <!-- 3D Preview Modal -->
+  <div id="previewModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50">
+    <div class="bg-gray-900 p-6 rounded-xl w-full max-w-3xl relative">
+      <button onclick="closePreview()" class="absolute top-3 right-4 text-gray-400 hover:text-white text-xl">&times;</button>
+      <h2 class="text-xl font-bold mb-4 text-blue-400">3D Building Preview</h2>
+      <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=900&q=80" 
+           alt="3D preview" class="rounded-lg shadow-lg w-full h-80 object-cover">
+    </div>
+  </div>
+
+  <script>
+    // Simulate AI loading
+    window.onload = () => {
+      setTimeout(() => {
+        document.getElementById("loadingScreen").classList.add("hidden");
+        document.getElementById("resultPage").classList.remove("hidden");
+      }, 2500);
+    };
+
+    function openPreview() {
+      document.getElementById("previewModal").classList.remove("hidden");
+      document.getElementById("previewModal").classList.add("flex");
+    }
+
+    function closePreview() {
+      document.getElementById("previewModal").classList.add("hidden");
+    }
+  </script>
+</body>
+</html>
